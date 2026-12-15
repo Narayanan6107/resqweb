@@ -1,0 +1,69 @@
+.cityscape {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 64%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 75% 70%, #ffbe84, #758de1 39%, #264ca2 68%, #142b62);
+  mask-image: linear-gradient(90deg, transparent, black 29%), linear-gradient(transparent, black 22%);
+  mask-composite: intersect;
+}
+
+[data-theme="dark"] .cityscape {
+  background: radial-gradient(ellipse at 75% 70%, #9884b8, #344e94 38%, #142b62 65%, #07152f);
+}
+
+.cityscape svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.moon {
+  position: absolute;
+  right: 19%;
+  top: 15%;
+  width: 8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff5d9;
+  box-shadow: 0 0 32px #ffe8b999, 0 0 80px #ffdda577;
+}
+
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fffacf;
+  box-shadow: 0 0 5px 2px #ffe28fab, 0 0 14px 4px #ffd36b77;
+}
+
+.firefly:nth-child(3n) { scale: .55; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .firefly { animation: drift 8s ease-in-out infinite; }
+  .window-light { animation: window-glow 9s ease-in-out infinite; }
+  .window-light:nth-child(odd) { animation-delay: -4s; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); opacity: .2; }
+  35% { transform: translate(12px, -18px); opacity: 1; }
+  70% { transform: translate(-8px, -10px); opacity: .58; }
+}
+
+@keyframes window-glow {
+  0%, 38%, 100% { opacity: 1; }
+  52%, 80% { opacity: .18; }
+}
+
+@media (max-width: 48rem) {
+  .cityscape {
+    inset: auto 0 0;
+    width: 100%;
+    height: clamp(11rem, 49vw, 19rem);
+    mask-image: linear-gradient(transparent, black 22%);
+  }
+}
