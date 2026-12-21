@@ -3,22 +3,6 @@ import { load } from 'cheerio';
 
 export const sourceUrl = 'https://www.tnebltd.gov.in/outages/viewshutdown.xhtml';
 
-export function parsePortal(html) {
-  const $ = load(html);
-  const form = $('form').filter((_, element) => $(element).find('input[name="javax.faces.ViewState"]').length).first();
-  const captcha = form.find('img[src*="captcha"]').attr('src');
-  const fields = {};
-  form.find('input[type="hidden"]').each((_, el) => { fields[$(el).attr('name')] = $(el).attr('value') ?? ''; });
-  const formName = form.attr('name');
-  if (formName) fields[formName] = formName;
-  return {
-    action: form.attr('action'), fields, captcha,
-    circle: form.find('select').first().attr('name'),
-    captchaField: form.find('input[name$=":cap"]').attr('name'),
-    submit: form.find('button[type="submit"]').filter((_, el) => $(el).text().trim() === 'Submit').attr('name'),
-  };
-}
-
 function normalizeDate(value) {
   const match = value.match(/^(\d{2})[-/](\d{2})[-/](\d{4})$/);
   const iso = match ? match[3] + '-' + match[2] + '-' + match[1] : value;
@@ -68,3 +52,4 @@ export function parseShutdowns(html) {
   if (!recognized) throw new Error('Portal returned no recognized shutdown table; verification or parser update required');
   return [...new Map(records.map(record => [record.id, record])).values()];
 }
+

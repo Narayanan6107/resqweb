@@ -69,10 +69,4 @@ Data, confidence scores, notices, and utility actions are illustrative. New repo
 
 ## Automatic TNPDCL schedule collection
 
-The backend starts a collector on startup, checks again every six hours after success, and retries failed attempts with a 15-minute backoff increasing to six hours. Keep the backend running for scheduled collection. Successful snapshots are atomically saved in the ignored backend/data directory and restored after restart. The read-only GET /api/shutdowns endpoint returns source records, collection timestamps, stale status, and collection errors.
-
-Copy backend/.env.example to backend/.env and configure GEMINI_API_KEY and GEMINI_MODEL with an image-capable model supporting generateContent in your Gemini account. Credentials stay on the backend. The collector sends the portal verification image to Google's Gemini API, which can incur provider charges. Start the backend and frontend in separate terminals. Vite proxies /api to localhost port 3000. For deployment, route /api to the backend using your hosting proxy.
-
-The collector requests the public JSF page, preserves session cookies and hidden form state, selects All circles, reads the verification image, and submits the form. It validates recognizable shutdown table headers before replacing the cached snapshot. A verification failure or unexpected page preserves previous data. Homepage and Grid News panels poll the API once per minute and filter to Coimbatore circles.
-
-Live end-to-end collection remains unverified until image-reader credentials are configured. The form was inspected from the live portal, while shutdown table parsing and submission were tested with synthetic fixtures. The results table may need adaptation after the first successful live submission. Schedule changes replace the snapshot, and missing records are not inferred to be explicit cancellations. Geographic boundaries are not inferred from affected-area text.
+GitHub Actions collects scheduled shutdowns once daily at 06:17 IST. The website reads the published ADLS snapshot. See the [Azure load guide](TNPDCL-AZURE.md) for credentials, source requirements and verification.

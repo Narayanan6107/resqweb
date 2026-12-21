@@ -2,6 +2,7 @@ import { useState } from 'react';
 import OutageMap from '../map/OutageMap.jsx';
 import Cityscape from './Cityscape.jsx';
 import ScheduledOutages from '../features/ScheduledOutages.jsx';
+import Weather from '../features/Weather.jsx';
 import './Home.css';
 
 export default function Home({ incidents }) {
@@ -40,6 +41,7 @@ export default function Home({ incidents }) {
 
       <OutageMap outages={incidents} />
       <ScheduledOutages compact />
+      <Weather />
 
       <section className="area-status" aria-labelledby="status-title">
         <div>
